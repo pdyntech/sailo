@@ -1,76 +1,61 @@
-<p align="center">
-  <img src="docs/sailo-logo.png" alt="Sailo logo: Move Freight. Unlock Capital." width="720">
-</p>
-
-<h1 align="center">Sailo</h1>
+# Sailo
 
 <p align="center">
-  <b>Built for the Velo × Noir Agentic Payment Hackathon ⚓</b><br>
-  Freight advances for island shipping lines, guarded by an AI that can't overspend.<br>
-  Ships get 85% of a freight invoice the day they sail. The agent decides when to pay; the chain decides how much it's allowed to.
+  <img src="docs/sailo-logo.png" alt="Sailo logo: Move Freight. Unlock Capital." width="560" />
 </p>
 
 <p align="center">
-  <a href="https://stellar.org/"><img alt="Stellar Testnet" src="https://img.shields.io/badge/Stellar-Testnet-7D00FF?style=flat&logo=stellar&logoColor=white"></a>
-  <a href="https://github.com/noirx402/noir"><img alt="Noir agent-sdk" src="https://img.shields.io/badge/@noirx402/agent--sdk-0.3.0-111111?style=flat"></a>
-  <a href="https://velo-build.dev"><img alt="Velo SDK" src="https://img.shields.io/badge/@carts1024/velo--sdk-0.1.0--alpha.4-0EA5E9?style=flat"></a>
-  <a href="https://www.typescriptlang.org/"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Node_24-3178C6?style=flat&logo=typescript&logoColor=white"></a>
-  <a href="#"><img alt="Hackathon" src="https://img.shields.io/badge/Velo_×_Noir-Agentic_Payments-0F766E?style=flat&logo=sparkles&logoColor=white"></a>
+  <img alt="Hackathon" src="https://img.shields.io/badge/Velo_×_Noir-Agentic_Payments-F57C00?style=for-the-badge&labelColor=0B3D3B" />
+  <a href="https://stellar.org/"><img alt="Stellar Testnet" src="https://img.shields.io/badge/Stellar-Testnet-7D00FF?logo=stellar&logoColor=white&style=for-the-badge&labelColor=0B3D3B" /></a>
+  <a href="https://github.com/noirx402/noir"><img alt="Noir agent-sdk" src="https://img.shields.io/badge/Noir-agent--sdk_0.3.0-111111?style=for-the-badge&labelColor=0B3D3B" /></a>
+  <a href="https://velo-build.dev"><img alt="Velo SDK" src="https://img.shields.io/badge/Velo-Checkout-0EA5E9?style=for-the-badge&labelColor=0B3D3B" /></a>
+  <img alt="Spending limit" src="https://img.shields.io/badge/Agent_limit-880_XLM_per_payment-15803D?style=for-the-badge&labelColor=0B3D3B" />
 </p>
 
 <p align="center">
-  <img alt="Advance at departure" src="https://img.shields.io/badge/Advance_at_Departure-85%25-16A34A?style=flat-square&labelColor=1E1E1E">
-  <img alt="Escrow after settle" src="https://img.shields.io/badge/Escrow_After_Settle-0_XLM-0EA5E9?style=flat-square&labelColor=1E1E1E">
-  <img alt="Over-limit payouts" src="https://img.shields.io/badge/Over--limit_Payouts-Refused-C0392B?style=flat-square&labelColor=1E1E1E">
-  <img alt="Agent pays by" src="https://img.shields.io/badge/Agent_Pays_By-Role,_not_Address-F2730A?style=flat-square&labelColor=1E1E1E">
-  <img alt="Frontend build step" src="https://img.shields.io/badge/Frontend_Build_Step-None-8E44AD?style=flat-square&labelColor=1E1E1E">
+  <img alt="Node 24" src="https://img.shields.io/badge/Node_24-TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square" />
+  <img alt="Frontend" src="https://img.shields.io/badge/Frontend-No_build_step-8E44AD?style=flat-square" />
+  <img alt="Gemini or Claude" src="https://img.shields.io/badge/Agent-Gemini_or_Claude-4285F4?style=flat-square" />
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel&logoColor=white&style=flat-square" />
+  <img alt="Vitest" src="https://img.shields.io/badge/Vitest-141_passing-6DA544?logo=vitest&logoColor=white&style=flat-square" />
+  <img alt="Advance" src="https://img.shields.io/badge/Advance-85%25_at_departure-16A34A?style=flat-square" />
+  <img alt="Escrow" src="https://img.shields.io/badge/Escrow_after_settlement-0_XLM-0E7490?style=flat-square" />
 </p>
 
-<p align="center">
-  <a href="https://sailo.pdyntech.com"><img alt="Live website" src="https://img.shields.io/badge/Live_Website-sailo.pdyntech.com-0F766E?style=for-the-badge&logo=vercel&logoColor=white"></a>
-  <a href="https://drive.google.com/file/d/1Cr3ncFfuCpBHOgGlcBWTrQGCC-COpCrC/view?usp=share_link"><img alt="Demo video" src="https://img.shields.io/badge/Demo_Video-2_min-C0392B?style=for-the-badge&logo=googledrive&logoColor=white"></a>
-  <a href="https://drive.google.com/file/d/1oCUmO3Og3WVbIg9tBZ6OpIl-SqDwVyF2/view?usp=sharing"><img alt="Pitch deck" src="https://img.shields.io/badge/Pitch_Deck-Slides-F2730A?style=for-the-badge&logo=googledrive&logoColor=white"></a>
-</p>
+> **Freight advances for island shipping lines, guarded by an AI that can't exceed its limit.** Ships get 85% of a freight invoice the day they sail. The agent decides when to pay; the chain caps every payment.
 
-**Live website:** https://sailo.pdyntech.com<br>
-**Demo video (2 min):** https://drive.google.com/file/d/1Cr3ncFfuCpBHOgGlcBWTrQGCC-COpCrC/view?usp=share_link<br>
-**Pitch deck:** https://drive.google.com/file/d/1oCUmO3Og3WVbIg9tBZ6OpIl-SqDwVyF2/view?usp=sharing<br>
-**Team:** Helena (haenlenaeean), Ethan (perrytot_), Dia Aviles (kirs6103)
+**Live app:** https://sailo.pdyntech.com · **Live demo:** https://sailo.pdyntech.com/app · **Demo video (2 min):** [Watch on Google Drive](https://drive.google.com/file/d/1Cr3ncFfuCpBHOgGlcBWTrQGCC-COpCrC/view?usp=share_link)
 
-<p align="center">
-  <a href="#problem">Problem</a> ·
-  <a href="#solution">Solution</a> ·
-  <a href="#how-the-agentic-payment-works">Agentic Payment</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#noir-integration">Noir</a> ·
-  <a href="#velo-integration">Velo</a> ·
-  <a href="#testnet-proof">Testnet Proof</a> ·
-  <a href="#repo-structure">Repo</a> ·
-  <a href="#run-it-locally">Run It</a> ·
-  <a href="#environment-variables">Env</a> ·
-  <a href="#whats-next">What's Next</a> ·
-  <a href="#credits">Credits</a>
-</p>
+**Jump to:** [Architecture](#system-architecture) · [How it works](#how-it-works) · [Feature set](#current-feature-set) · [Business rules](#business-rules) · [Noir](#noir-integration) · [Velo](#velo-integration) · [Testnet proof](#testnet-proof) · [Tech stack](#tech-stack) · [Project map](#project-map) · [Run locally](#run-locally) · [Testing](#testing) · [Deploy](#deploy) · [Docs](#docs)
 
----
+Sailo turns a freight invoice into a bounded escrow on Stellar. An investor funds 85% of it, an AI agent releases the money once the ship is under way, and the cargo owner pays at the end through a normal Velo checkout. The agent then repays the investor, returns the reserve to the shipowner and takes a 0.5% fee. Every payout passes through Noir's on-chain spending policy, which refuses any single payment above the limit.
+
+**Testnet prototype. The shipper, vessel and debtor are fictional, and ship positions are simulated. Not financial advice.**
+
+![Sailo demo: a 1,000 XLM safety test refused by the 880 XLM limit](docs/screenshots/demo-overspend-blocked.png)
+
+## Team
+
+Built for the **Velo × Noir Agentic Payment Hackathon**.
+
+| Member | GitHub | Discord | Role |
+| --- | --- | --- | --- |
+| Helena | [@helenaherrero515](https://github.com/helenaherrero515) | `haenlenaeean` | Fullstack Developer and DevOps |
+| Ethan | [@thanreiz](https://github.com/thanreiz) | `perrytot_` | Blockchain Developer |
+| Dia Aviles | [@krstndiane](https://github.com/krstndiane) | `kirs6103` | Project Manager and Frontend Developer |
 
 ## Problem
 
-Philippine inter-island shipping lines pay for bunker fuel, port dues and crew **before** they leave port. The cargo owners they carry for pay on **Net-60 to Net-90** terms. Small operators fill that gap with slow bank factoring or expensive informal loans. Lenders hold back because paper waybills can be pledged twice and no one can easily confirm the cargo arrived.
-
----
+Philippine inter-island shipping lines pay for fuel, port dues and crew **before** they leave port. The cargo owners they carry for pay **60 to 90 days** later. Small operators fill that gap with slow bank factoring or expensive informal loans. Lenders hold back because a paper waybill can be pledged twice, and nobody can easily confirm the cargo arrived.
 
 ## Solution
 
-**Sailo** turns a freight invoice into a bounded on-chain escrow on Stellar.
+One escrow per invoice, with an agent that decides and a chain that limits.
 
-- **Invoice = device.** The e-Waybill hash is registered on Noir's `device_registry`. Each invoice gets its own escrow balance, and a duplicate registration is rejected on-chain.
-- **An investor funds 85%.** The shipowner gets the money the day the vessel sails, around ₱850,000 on a ₱1,000,000 invoice.
+- **The invoice becomes a device.** Its e-Waybill hash is registered on Noir's `device_registry`, and a second registration of the same hash is rejected on-chain.
+- **An investor funds 85%.** The shipowner is paid the day the vessel sails.
 - **Delivery is proven.** The agent signs a berthing attestation when the ship sits inside the Cebu port geofence.
-- **The cargo owner pays through a normal Velo checkout.** A verified Velo webhook triggers settlement: the agent repays the investor, returns the reserve to the shipowner and takes a 0.5% fee.
-- **The agent can't overspend.** Every payout passes through Noir's `agent_registry`, which enforces a per-payment cap, asset and expiry.
-
-The site has two parts: a **live Testnet demo** at `/app` that runs the full loop on real Noir contracts, and a **role portal** where shipowners, investors and cargo owners sign up, tokenize, fund and pay invoices on one shared ledger. Portal invoices also run on Stellar Testnet: each shipowner and investor gets a Testnet wallet, and the same agent and Noir contracts register, fund, advance and settle them (sample invoices for new accounts stay simulated and are labelled).
+- **The cargo owner pays through Velo.** A verified webhook triggers settlement.
 
 | Step | From → To | Demo ₱ | XLM |
 | :-- | :-- | --: | --: |
@@ -82,130 +67,168 @@ The site has two parts: a **live Testnet demo** at `/app` that runs the full loo
 | Protocol fee | escrow → treasury | 5,000 | 5 |
 | **Check** | `balanceOf(invoice)` after settlement | **0** | **0** |
 
-Testnet demo amounts at a fixed rate of **1 XLM = ₱1,000**. The investor deploys 85% and earns 3% of face, so the return is 3.53% over 60 days (illustrative, not guaranteed).
+Demo amounts use a fixed rate of **1 XLM = ₱1,000**. The investor puts in 85% and earns 3% of face value, a 3.53% return over 60 days (illustrative, not guaranteed).
 
----
+## Agent Promise
 
-## How the agentic payment works
+- **It can't exceed its limit on a payment.** Noir refuses any single payout above 880 XLM before a transaction is sent or a fee is paid.
+- **It can't choose a wallet.** The model works with roles (`SHIPOWNER`, `LP`, `TREASURY`). Code maps roles to stored wallets and recomputes every amount.
+- **It can say no, but not invent a yes.** The model can hold a payout the rules allow. It can never approve one the rules don't.
+- **It stops when something doesn't match.** Any mismatch or refusal becomes a `HOLD` that reports what already landed.
+- **It doesn't pay twice.** One payment in flight per agent, webhooks de-duplicated by delivery ID, and interrupted payouts resume from the escrow balance.
 
-The settlement agent decides **when**, **whom** and **how much**. Code checks everything it proposes before any money moves.
-
-1. **The rules say what is permitted.** [`propose`](apps/server/src/agent.ts#L69) checks the gates (escrow funded, AIS shows the vessel under way, a verified payment for the exact amount, a berthing attestation) and the hard limits (AIS dark over 12 h, more than 50 km off the sea lane). Payouts are by **role** (`SHIPOWNER`, `LP`, `TREASURY`), never by wallet address, and amounts always come from code.
-2. **An LLM decides whether to pay.** When a payout is permitted, [`decide`](apps/server/src/agent.ts#L264) asks the configured model, Gemini ([`askGemini`](apps/server/src/agent.ts#L228)) or Claude ([`askModel`](apps/server/src/agent.ts#L204)), with a strict JSON schema, to **PROCEED** or **HOLD** for ops review, weighing the evidence the rules don't judge: an AIS gap below the hard limit, the vessel reappearing off the lane, an ops review note. It can always decline a payout; it can never approve one the rules don't permit, or change an amount or payee. Without `LLM_API_KEY`, or if the model is unavailable, the rules decide and the decision record says so.
-   - *Try it:* **▶ Run Demo: AIS goes dark** on `/app`. AIS drops out for about 8 h and the ship reappears about 14 km off the lane, under both hard limits, so rules alone would pay. The agent holds the settlement with its reasons; an operator's [**release**](apps/server/src/demo.ts#L861) makes it decide again with the review note.
-3. **A deterministic executor checks it.** [`validateDecision`](packages/agent/src/executor.ts#L43) checks the shape, then [`execute`](packages/agent/src/executor.ts#L200) checks the preconditions for the current state, recomputes every payout in integer math, maps roles to stored wallets and calls Noir.
-4. **Noir enforces the limits.** Each payment is pre-checked with `checkPayment`. Anything over the cap, expired or underfunded is refused before a fee is paid.
-5. **It fails closed.** Any mismatch or refusal becomes a `HOLD` that reports what already landed. `execute` never throws.
-
-| Decision | Preconditions (checked in code) | Payouts |
-| :-- | :-- | :-- |
-| `ADVANCE` | Funded, escrow ≥ advance, vessel underway, `checkPayment.ok` | `SHIPOWNER = 85% of V` |
-| `SETTLE` | Paid, webhook verified, amount == V, berthing attestation present, `checkPayment.ok` per payout | `LP = 85% + 3%`, `SHIPOWNER = rebate`, `TREASURY = 0.5%`; sum == V |
-| `HOLD` | Any precondition fails, a hard limit is reached, or the agent judges the evidence needs review | none (ops can release a judgment or hard-limit hold; the agent then decides again) |
-| `DEFAULT` | Due date + grace passed, no payment | none (ops revokes and sweeps) |
+## System Architecture
 
 ```mermaid
-flowchart TD
-    A["Shipowner tokenizes waybill"] --> B["Investor funds 85% escrow"]
-    B --> C{"AIS: vessel underway?"}
-    C -- No --> H["HOLD"]
-    C -- Yes --> D["🤖 Agent: ADVANCE → shipowner paid"]
-    D --> E{"Berthed at Cebu? (800 m, ≤ 0.5 kn × 3)"}
-    E -- Yes --> F["Debtor pays via Velo checkout"]
-    F --> G{"Webhook verified + amount == V?"}
-    G -- No --> H
-    G -- Yes --> I["🛑 Over-cap payout tried → Noir refuses (over_limit)"]
-    I --> J["🤖 Agent: SETTLE → LP, shipowner, treasury"]
-    J --> K["Escrow balance = 0"]
-    E -- "Due date + grace passed" --> L["⚠️ DEFAULT → revoke agent, sweep to treasury"]
+flowchart TB
+  subgraph clients["Who uses it"]
+    SO["Shipowner"]
+    INV["Investor"]
+    DEB["Cargo owner"]
+    OPS["Operator<br/>live demo at /app"]
+  end
+
+  subgraph server["apps/server - one Node process"]
+    API["HTTP API + live event stream"]
+    AIS["AIS simulator<br/>berthing rule"]
+    AG["Settlement agent<br/>rules, then Gemini or Claude"]
+    EX["Executor<br/>validate, gate, recompute"]
+    WH["/api/webhooks/velo"]
+    NC["NoirAgentClient<br/>@noirx402/agent-sdk"]
+  end
+
+  subgraph stellar["Stellar Testnet - Noir contracts"]
+    DR["device_registry"]
+    AR["agent_registry<br/>880 XLM per payment"]
+    PE["payment_escrow"]
+  end
+
+  VELO["Velo hosted checkout"]
+
+  SO --> API
+  INV --> API
+  OPS --> API
+  DEB --> VELO
+  API -->|"checkout session"| VELO
+  VELO -->|"signed webhook"| WH
+  WH --> API
+  AIS --> AG
+  API --> AG
+  AG --> EX
+  EX --> NC
+  NC --> DR
+  NC --> AR
+  NC --> PE
 ```
 
-### Voyage stages
-
-| Stage | Trigger | Who acts | On-chain effect |
-| :-- | :-- | :-- | :-- |
-| **1. Tokenized** | Shipowner submits the waybill | Treasury | `registerDevice` + `registerAgent` (cap 880 XLM) |
-| **2. Funded** | Investor commits capital | LP | `fundEscrow` 850 XLM |
-| **3. Advanced** | First AIS "underway" tick | 🤖 Agent decides **ADVANCE** | `authorizePayment` 850 → shipowner, then `claim` |
-| **4. Berthed** | Inside 800 m Cebu geofence at ≤ 0.5 kn for 3 ticks | 🤖 Agent signs attestation | Off-chain proof of delivery |
-| **5. Paid** | Verified Velo `payment.succeeded` webhook | Treasury | `fundEscrow` 1,000 XLM |
-| **🛑 Guardrail** | Agent tries a single 1,000 XLM payout | Noir refuses | `checkPayment` → `over_limit`, no tx, no fee |
-| **6. Settled** | Both settle gates pass | 🤖 Agent decides **SETTLE** | 3× `authorizePayment` (LP 880, shipowner 115, treasury 5), each payee claims, escrow = 0 |
-| **⚠️ Default** | Due date + grace passed, no payment | Ops | `unlinkDevice` (revoke agent + sweep escrow to treasury) |
-
-### Guardrails and compliance
-
-- **Capped on-chain.** Every payment is checked by Noir's `agent_registry`. A single payout above the cap is refused before any fee is paid.
-- **Roles, not addresses.** The agent names who gets paid. Code maps roles to stored wallets and recomputes every amount, so the model can never pay an arbitrary wallet or see a secret.
-- **Two gates to settle.** A verified Velo webhook for the exact invoice amount, confirmed with Velo's payment status (`paid`, expected asset), plus a signed berthing attestation.
-- **Advance only once under way.** The agent's `ADVANCE` gate reads the AIS readings: no payout until the vessel is under way. Berthing is the same rule everywhere: the last 3 readings at the quay at ≤ 0.5 kn.
-- **No double payouts.** One payment in flight per agent, and webhooks are de-duplicated by delivery ID before any side effect. A payout interrupted half-way resumes from the escrow balance: it tells exactly which payouts already landed, and any balance it can't explain holds the invoice.
-- **No double pledging.** A second `registerDevice` for the same waybill hash is rejected on-chain (spike S3).
-- **Fail closed.** Any mismatch becomes a `HOLD`. On default, ops revokes the agent and sweeps the escrow back to treasury.
-- **Known limit.** Noir's policy caps each payment and its expiry, not the payee or the running total, so the agent key is kept server-side and code chooses payees by role. Per-invoice agent keys are on the roadmap.
-- **Clear about what's simulated.** Real: Noir contracts on Testnet, every escrow, authorize and claim, the per-payment cap and the Velo webhook HMAC check. Simulated: AIS vessel positions, the fixed 1 XLM = ₱1,000 rate, and the debtor payment when no Velo key is set. Velo pays the debtor's payment to the project's receiver address; the treasury then funds the invoice escrow from its own Testnet wallet.
-- **Testnet prototype.** Factoring is regulated in the Philippines, and invoice-backed products for investors may count as securities. Shipper, vessel and debtor are fictional. Not financial advice.
-
-### FAQ
-
-**Why does the agent need a cap if code already checks the amounts?**
-Defense in depth. If the agent key leaks or the code has a bug, Noir's `agent_registry` still refuses any single payment above 880 XLM, before a fee is paid.
-
-**Can the AI send money to its own wallet?**
-No. The model only names roles (`SHIPOWNER`, `LP`, `TREASURY`). Code maps those to stored addresses and recomputes every amount. A mismatch becomes a `HOLD`.
-
-**What if the ship anchors offshore near Cebu?**
-It doesn't count. Berthing requires being inside the 800 m geofence **and** at ≤ 0.5 knots for three readings in a row.
-
-**What if the cargo owner never pays?**
-After the due date plus grace, ops triggers `DEFAULT`: the agent is revoked and the escrow is swept back to treasury. In this MVP the investor bears the loss, and the UI says so.
-
-**What if Testnet is down during the demo?**
-The server can switch to an in-memory version of the contracts. Every screen labels it "simulated".
-
----
-
-## Architecture
+### From invoice to settlement
 
 ```mermaid
-graph TD
-  subgraph Clients
-    SO[Shipowner view] --> API
-    LP[Investor view] --> API
-    OPS[Ops panel / Run Demo] --> API
-    DEB[Debtor] --> VCO[Velo hosted checkout]
-  end
-  subgraph "apps/server (one Node process)"
-    API[API + SSE event stream] --> AG["Settlement agent: rules + optional LLM reason"]
-    AG --> EX["Executor: validate, gate, recompute, one call at a time"]
-    SIM[AIS simulator + berthing rule] --> AG
-    WH["/api/webhooks/velo"] --> API
-    VCO -- payment.succeeded --> WH
-    EX --> NS["NoirAgentClient (@noirx402/agent-sdk)"]
-  end
-  subgraph Stellar Testnet
-    NS --> DR[device_registry]
-    NS --> AR[agent_registry]
-    NS --> PE[payment_escrow]
-  end
-  API -. checkout sessions .-> VELO[Velo SDK]
+sequenceDiagram
+  participant S as Shipowner
+  participant I as Investor
+  participant A as Agent
+  participant N as Noir on Stellar
+  participant V as Velo
+  participant C as Cargo owner
+
+  S->>N: Register invoice, set 880 XLM limit
+  I->>N: Fund escrow with 850 XLM
+  A->>A: Ship under way? Rules, then PROCEED or HOLD
+  A->>N: Authorize 850 XLM to shipowner
+  A->>A: Ship berthed in Cebu, sign delivery proof
+  C->>V: Pay the invoice
+  V->>A: Signed webhook, status checked
+  Note over A,N: Treasury funds 1,000 XLM into escrow
+  A->>N: Safety test, 1,000 XLM in one payment
+  N-->>A: Refused, over_limit
+  A->>N: Authorize 880, 115 and 5 XLM
+  Note over N: Payees claim, escrow is 0
 ```
 
-### Tech Stack
+### Invoice status
 
-| Category | Technology | Purpose |
-| :-- | :-- | :-- |
-| **Chain** | [Stellar Testnet](https://stellar.org/) + [`@noirx402/agent-sdk`](https://github.com/noirx402/noir) 0.3.0 | Device registry, agent policy, escrow, authorize, claim, revoke and sweep |
-| **Payments** | [`@carts1024/velo-sdk`](https://velo-build.dev) 0.1.0-alpha.4 | Debtor checkout sessions and signed webhooks (server only) |
-| **Server** | Node 24 + TypeScript (`tsx`) | API, webhook receiver, agent runtime, AIS simulator, SSE stream |
-| **Frontend** | HTML / CSS / vanilla JavaScript | Landing page, role portal, voyage chart, decision stream, ops panel |
-| **Accounts** | scrypt passwords, HttpOnly session cookies, Nodemailer (SMTP) | Sign-up, email verification, password reset, rate limits |
-| **Agent** | Gemini API (REST) or [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) 1.3.0 for Claude (optional) | Decides PROCEED or HOLD on each permitted payout; amounts always come from code |
-| **Tests** | Vitest | Math, decision validator, executor gates, guardrail, recovery |
+```mermaid
+stateDiagram-v2
+  [*] --> DRAFT
+  DRAFT --> TOKENIZED: register invoice
+  TOKENIZED --> FUNDED: investor funds 85%
+  FUNDED --> ADVANCED: ship under way, agent pays
+  ADVANCED --> IN_TRANSIT: voyage continues
+  IN_TRANSIT --> BERTHED: inside Cebu geofence
+  BERTHED --> PAID: verified payment
+  PAID --> SETTLED: agent splits the money
+  FUNDED --> HOLD: advance held
+  PAID --> HOLD: settlement held
+  HOLD --> FUNDED: ops releases
+  HOLD --> PAID: ops releases
+  state "DEFAULT" as Defaulted
+  BERTHED --> Defaulted: cargo owner never pays
+  SETTLED --> [*]
+  Defaulted --> [*]
+```
 
----
+The diagram shows the main path. In the demo, an operator can trigger `DEFAULT` from any funded stage.
 
-## Noir integration
+## How It Works
+
+1. **Register.** The shipowner submits the waybill. Its hash goes on-chain, and the agent gets a policy: 880 XLM per payment, XLM only, with an expiry.
+2. **Fund.** The investor locks 850 XLM in the invoice's escrow.
+3. **Advance.** When AIS shows the ship under way, [`propose`](apps/server/src/agent.ts#L69) checks the rules and [`decide`](apps/server/src/agent.ts#L264) asks the model to **PROCEED** or **HOLD**. If it proceeds, the shipowner gets 850 XLM.
+4. **Deliver.** Inside the 800 m Cebu geofence, at 0.5 knots or less for three readings, the agent signs a proof of delivery.
+5. **Pay.** The cargo owner pays through Velo. The webhook signature, amount and payment status are checked before the treasury funds the escrow.
+6. **Test the limit.** The demo tries one 1,000 XLM payout. Noir refuses it: no transaction, no fee.
+7. **Settle.** The agent decides again, then pays the investor 880, the shipowner 115 and the treasury 5. Escrow ends at 0.
+
+**When the agent should hesitate:** choose **Run: ship signal goes dark** on `/app`. AIS drops out for about 8 hours and the ship reappears about 14 km off its lane. Both are under the hard limits, so the rules alone would pay, and the model decides whether to hold. An operator can then [release](apps/server/src/demo.ts#L872) the hold, and the agent decides again with the review note. Without `LLM_API_KEY`, or if the model is unavailable or too slow, **the rules decide, and the decision record says so**.
+
+## Current Feature Set
+
+### Live demo (`/app`)
+
+- Full run in one click, or step by step.
+- Route bar, live map, spending-limit bar, the agent's checks and the invoice split on one screen.
+- Scenarios: ship signal goes dark, overspend test, cargo owner never pays.
+- Views for shipowner, investor, cargo owner and operator.
+- Evidence for each decision, signed delivery proof, and a ledger linking every Testnet transaction to Stellar Expert.
+
+### Role portal (`/`)
+
+- Shipowners, investors and cargo owners sign up and share one ledger: tokenize, fund and pay invoices.
+- Email verification, password reset and rate limits.
+- Each shipowner and investor gets a custodial Testnet wallet. New invoices run on Stellar Testnet with the same agent and contracts; sample invoices for new accounts stay simulated and are labelled.
+
+### What is real and what is simulated
+
+| Real | Simulated |
+| --- | --- |
+| Noir contracts on Stellar Testnet | Ship positions (AIS) |
+| Every escrow, authorize and claim | Fixed rate of 1 XLM = ₱1,000 |
+| The per-payment limit | The cargo owner's payment in the one-click demo |
+| Velo webhook signature check | The whole chain, only when the page says "Simulation mode" |
+
+Velo pays the project's receiver address. The treasury then funds the invoice escrow from its own Testnet wallet.
+
+## Business Rules
+
+| Decision | Checked in code first | Payouts |
+| --- | --- | --- |
+| `ADVANCE` | Funded, escrow covers the advance, ship under way, `checkPayment` ok | Shipowner 85% |
+| `SETTLE` | Verified payment for the exact amount, signed delivery proof, `checkPayment` ok for each payout | Investor 85% + 3%, treasury 0.5%, shipowner the rest |
+| `HOLD` | A check fails, a hard limit is reached, or the model wants a review | None. Ops can release a judgment or hard-limit hold, but not a failed check |
+| `DEFAULT` | Due date and grace passed with no payment | None. Ops revokes the agent and sweeps the escrow to the treasury |
+
+| Rule | In short |
+| --- | --- |
+| Hard limits | AIS dark for over 12 hours, or over 50 km off the sea lane, is a hold. |
+| Amounts | Integer math. Settlement must add up to the invoice exactly. |
+| Berthing | Inside 800 m of the Cebu berth, at 0.5 knots or less, three readings in a row. |
+| Duplicates | The same waybill hash can't be registered twice. |
+| Default | In this prototype, the investor bears the loss, and the page says so. |
+| Known limit | Noir's policy caps each payment and its expiry, not the payee or running total. The agent key stays on the server, and code picks payees by role. |
+
+## Noir Integration
+
 
 **SDK:** `@noirx402/agent-sdk` **0.3.0** (pinned). The agent touches the chain **only** through this SDK, on the deployed Testnet contracts from the SDK's built-in `TESTNET` config. No custom deployments.
 
@@ -232,27 +255,24 @@ All calls go through one wrapper, [`NoirAgentClient`](packages/agent/src/client.
 
 Related code: the executor's [`execute`](packages/agent/src/executor.ts#L200), the over-limit [`runGuardrail`](packages/agent/src/guardrail.ts#L44), default recovery in [`recovery.ts`](packages/agent/src/recovery.ts), and a per-(device, agent) lock in [`mutex.ts`](packages/agent/src/mutex.ts) so the agent never has two payments in flight.
 
----
+## Velo Integration
 
-## Velo integration
 
 **SDK:** `@carts1024/velo-sdk` **0.1.0-alpha.4**, server side only.
 
 | Feature | Code |
 | :-- | :-- |
 | Debtor checkout session (`velo.checkout.sessions.create`, asset `native`, idempotency key per invoice) | [`createCheckout`, velo.ts#L44](apps/server/src/velo.ts#L44) |
-| Signed webhook verification (`Velo.webhooks.verify`, raw body, 300 s tolerance) | [`verifyWebhook`, velo.ts#L131](apps/server/src/velo.ts#L131) |
-| Payment status (`velo.paymentIntents.retrieve`): before any money moves, the intent must be `paid` in the expected asset; Velo's amount wins over the webhook body | [`retrievePaymentStatus`, velo.ts#L91](apps/server/src/velo.ts#L91), checked in [webhooks.ts#L50](apps/server/src/webhooks.ts#L50) |
+| Signed webhook verification (`Velo.webhooks.verify`, raw body, 300 s tolerance) | [`verifyWebhook`, velo.ts#L141](apps/server/src/velo.ts#L141) |
+| Payment status (`velo.paymentIntents.retrieve`): before any money moves, the intent must be `paid` in the expected asset; Velo's amount wins over the webhook body | [`retrievePaymentStatus`, velo.ts#L101](apps/server/src/velo.ts#L101), checked in [webhooks.ts#L50](apps/server/src/webhooks.ts#L50) |
 | Webhook route `POST /api/webhooks/velo` | [app.ts#L147](apps/server/src/app.ts#L147) |
-| De-dupe by `x-velo-delivery`, match amount to the invoice, then treasury funds escrow | [`applyPayment`, demo.ts#L633](apps/server/src/demo.ts#L633) |
+| De-dupe by `x-velo-delivery`, match amount to the invoice, then treasury funds escrow | [`applyPayment`, demo.ts#L644](apps/server/src/demo.ts#L644) |
 
 Without `VELO_API_KEY`, checkout is simulated and **labelled as simulated** in the UI. Without `VELO_WEBHOOK_SECRET`, only self-signed simulated deliveries pass verification.
 
----
+## Testnet Proof
 
-## Testnet proof
-
-Every transaction below was made on Stellar Testnet through the Noir SDK by the same agent code the demo uses. The settle run was recorded 7 Nov 2026; the lifecycle and default runs on 6 Nov 2026 by [`scripts/lifecycle.ts`](scripts/lifecycle.ts) and [`scripts/default-demo.ts`](scripts/default-demo.ts). Full details are in [`docs/testnet-proof.md`](docs/testnet-proof.md).
+Every transaction below was made on Stellar Testnet through the Noir SDK by the same agent code the demo uses.
 
 <p align="center">
   <a href="https://stellar.expert/explorer/testnet/tx/2c0cb3dc217caa3378e24958f6cae9941ca68c2bf845453aa193d0b2b09afdec"><img src="docs/screenshots/testnet-claim.png" alt="Stellar Expert: the investor's claim on the Noir payment escrow contract, signed by the investor wallet, status Successful, ledger 5604688" width="900"></a>
@@ -261,7 +281,7 @@ Every transaction below was made on Stellar Testnet through the Noir SDK by the 
 
 **Full loop, end to end (register → fund → advance → Velo payment → settle → claims)**
 
-Recorded 7 Nov 2026 with **▶ Run Demo** (`POST /api/run-demo`) in Testnet mode, using the same code as the live site. Agent wallet: [`GAP6Z…P5YV`](https://stellar.expert/explorer/testnet/account/GAP6ZDGBGPJMOYRJONXAEH5J334U5V3TR74LXRSDCWEY6NZY5ZLIP5YV).
+Recorded 7 Nov 2026 with the full demo run (`POST /api/run-demo`) in Testnet mode, using the same code as the live site. Agent wallet: [`GAP6Z…P5YV`](https://stellar.expert/explorer/testnet/account/GAP6ZDGBGPJMOYRJONXAEH5J334U5V3TR74LXRSDCWEY6NZY5ZLIP5YV).
 
 | Step | Transaction |
 | :-- | :-- |
@@ -280,36 +300,23 @@ Recorded 7 Nov 2026 with **▶ Run Demo** (`POST /api/run-demo`) in Testnet mode
 
 After the claims, `balanceOf(invoice)` is `0`. In the same run, the agent's 1,000 XLM over-cap payout was refused by `checkPayment` with `over_limit` (contract error `AgentNotAuthorized #3`), with no transaction sent and no fee paid.
 
-**Earlier lifecycle run (register → fund → advance → claim)**
+An earlier lifecycle run and the default recovery run (agent revoked, escrow swept back) are in [docs/testnet-proof.md](docs/testnet-proof.md).
 
-| Step | Transaction |
-| :-- | :-- |
-| Invoice registered (`device_registry`) | [9ba6b79c…7c5f](https://stellar.expert/explorer/testnet/tx/9ba6b79cf1b1732d2583f583f2cb7c2674fddf1badb8bc2f6dff2f044ec97c5f) |
-| Agent policy, 880 XLM cap (`agent_registry`) | [9bde0260…4faa](https://stellar.expert/explorer/testnet/tx/9bde02602a5a3f4b55f967339d1953133d366b403452647f7d1bb801c5614faa) |
-| Investor funds 850 XLM escrow | [3d546679…9dd7](https://stellar.expert/explorer/testnet/tx/3d546679502258b0e8e8d63ff023cca458aeb3a6270142527b233a653e249dd7) |
-| **Agent authorizes 850 XLM advance** | [d8899a5b…2385](https://stellar.expert/explorer/testnet/tx/d8899a5bff111ea3a82daa4b421100f88a8589d10c506197aadf5700e2b82385) |
-| Shipowner claims the advance | [0c540e37…392c](https://stellar.expert/explorer/testnet/tx/0c540e3762d646d2eb84bd1bdfd377f4229c0be974cce5c7d66c8b77989a392c) |
+## Tech Stack
 
-After the claim, the escrow balance is `0` and the shipowner is up +849.9989932 XLM (850 minus the claim fee).
+| Layer | Choice |
+| --- | --- |
+| Chain | Stellar Testnet, `@noirx402/agent-sdk` 0.3.0, `@stellar/stellar-sdk` 16.4.1 |
+| Payments | `@carts1024/velo-sdk` 0.1.0-alpha.4, server only |
+| Agent | Gemini over REST, or Claude through `@anthropic-ai/sdk` 1.3.0 |
+| Server | Node 24, TypeScript with `tsx`, Server-Sent Events |
+| Frontend | HTML, CSS and plain JavaScript, no build step |
+| Accounts | scrypt passwords, HttpOnly session cookies, Nodemailer over SMTP |
+| Storage | Redis (Upstash) on Vercel, JSON file locally |
+| Hosting | Vercel |
+| Tests | Vitest |
 
-**Default recovery (revoke agent + sweep escrow to treasury)**
-
-| Step | Transaction |
-| :-- | :-- |
-| Invoice registered | [25d85019…7d](https://stellar.expert/explorer/testnet/tx/25d85019f2847a97d1e3fd15682d1635bef4297cda744deeaa6ec401f4310f7d) |
-| Agent policy, 880 XLM cap | [88482636…ff](https://stellar.expert/explorer/testnet/tx/8848263641f3988bda6251a3eb0b71df99eb9f5e1820c758511015d1fc2a1cff) |
-| Investor funds 850 XLM | [ec5381b8…35](https://stellar.expert/explorer/testnet/tx/ec5381b899a2390fb0323b43f836c424e734b01e4284b0c26fa75c868cf88e35) |
-| Recovery tx 1 | [eb14b8b4…6d](https://stellar.expert/explorer/testnet/tx/eb14b8b43ad44912e29afe9a29de69d23845183a52f389737bef4f6982578d6d) |
-| Recovery tx 2 | [bef895a6…0b](https://stellar.expert/explorer/testnet/tx/bef895a6e84895201b518b31ee4469facc89cc270f44c8fa7feffd036daa5f0b) |
-| Recovery tx 3 | [b18ca2e2…a8](https://stellar.expert/explorer/testnet/tx/b18ca2e28aeaace389cea32ab9204e84fbe5f4975d9db20cc8871b783a8868a8) |
-
-Escrow went from 850 to 0, and treasury was up +849.9978111 XLM. After revoke, `checkPayment` returns `no_agent` and the wrapper refuses to send.
-
-**Guardrail:** an over-cap payout is refused by `checkPayment` with `over_limit` before any transaction or fee (spike S8 in [`docs/spikes.md`](docs/spikes.md)).
-
----
-
-## Repo structure
+## Project Map
 
 ```text
 noirxvelo/
@@ -320,7 +327,7 @@ noirxvelo/
 │   │       ├── app.ts          # HTTP routes, SSE stream, /api/webhooks/velo
 │   │       ├── vercel.ts       # Vercel function entry (same handler)
 │   │       ├── demo.ts         # Invoice state machine and Run Demo loop
-│   │       ├── agent.ts        # Decision policy (roles only) + optional LLM reason
+│   │       ├── agent.ts        # Decision policy (roles only) + LLM PROCEED/HOLD
 │   │       ├── telemetry.ts    # AIS simulator and Cebu berthing rule
 │   │       ├── velo.ts         # Velo checkout, payment status, webhook verification
 │   │       ├── webhooks.ts     # POST /api/webhooks/velo: verify, confirm status, de-dupe, route
@@ -345,46 +352,44 @@ noirxvelo/
 │   ├── lifecycle.ts            # Full Noir lifecycle smoke test
 │   ├── default-demo.ts         # Default + recovery on Testnet
 │   └── spikes/                 # S2, S3, S8 live checks
-├── docs/                       # spikes.md, testnet-proof.md, worklog.md
+├── docs/                       # spikes, Testnet proof, worklog, screenshots
 ├── PRD.md                      # Product requirements
 ├── .env.example
 ├── .nvmrc                      # Node 24.22.1
 └── package.json                # npm workspaces: apps/*, packages/*
 ```
 
----
+## Run Locally
 
-## Run it locally
-
-**You need:** Node **24.22.1** (see `.nvmrc`; older Node silently installs the retired agent-sdk 0.2.0) and internet access to Stellar Testnet. No wallet extension is needed: `provision` creates and funds Testnet wallets with Friendbot.
+Needs Node **24.22.1** (see `.nvmrc`; older Node can silently install the retired agent-sdk 0.2.0) and internet access to Stellar Testnet. No wallet extension needed.
 
 ```bash
 git clone https://github.com/pdyntech/sailo.git
 cd sailo
-nvm use                   # Node 24.22.1
-npm install               # one install at the repo root (workspaces)
-npm run provision         # once: creates + funds Testnet wallets into .env.local
-npm start                 # http://localhost:3000
+npm install
 ```
-
-Optional: add `VELO_API_KEY`, `VELO_WEBHOOK_SECRET` and `LLM_API_KEY` to `.env.local` (see `.env.example`). Without them, checkout and webhooks run in a labelled simulated mode.
-
-Open **http://localhost:3000** for the landing page and portal ("Get started" creates an account; in development, email links show up in the UI and server log). For the Testnet loop, open **http://localhost:3000/app** and press **▶ Run Demo** in the Ops panel. The whole loop runs on Stellar Testnet in about 90 seconds. Every step is also a manual button in the Shipowner, Investor and Debtor views.
-
-Other commands:
-
+Once, to create and fund Testnet wallets in `.env.local`:
 ```bash
-npm test                  # unit tests (Vitest)
-npm run lifecycle         # full Noir lifecycle on Testnet, prints Stellar Expert links
-npm run default-demo      # default + recovery on Testnet
-npm run check-mail -- you@example.com   # checks SMTP_URL / MAIL_FROM in .env.local by sending a test email
+npm run provision
+```
+```bash
+npm start
 ```
 
-**Deploy:** Vercel (`vercel.json` is included) with a Redis store: add **Upstash** from the Vercel Marketplace (Storage tab), which sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Accounts, portal invoices and the demo run are then shared by every instance and survive restarts. Render or Railway also work: start command `npm start`, Node 24, and point `DATA_DIR` at a persistent disk (or add the same Redis variables). Then set the Velo webhook URL to `https://<your-host>/api/webhooks/velo`. Health check: `GET /api/health`. See [`apps/server/README.md`](apps/server/README.md).
+- Landing page and portal: http://localhost:3000
+- Live demo: http://localhost:3000/app, then **Run full flow**
 
----
+To run without touching Testnet, use simulation mode, which the page labels:
+```bash
+SIMULATE_CHAIN=1 npm start
+```
 
-## Environment variables
+## Environment Variables
+
+Copy `.env.example` to `.env.local` (`provision` writes the wallets for you). Never commit real values. Without Velo keys, checkout is simulated and labelled.
+
+<details>
+<summary><b>All variables</b></summary>
 
 | Name | What it is | Where to get it |
 | :-- | :-- | :-- |
@@ -410,19 +415,40 @@ npm run check-mail -- you@example.com   # checks SMTP_URL / MAIL_FROM in .env.lo
 | `LIVE` | `1` runs the live Testnet tests in `npm test` | Optional, tests only |
 | `SIMULATE_CHAIN` | `1` runs the contracts in memory, labelled "simulated". Turns on automatically when wallet keys are missing | Optional |
 
----
+</details>
 
-## Screenshots
+## Testing
 
-**Landing page:** hero, invoice card and headline numbers.
+```bash
+npm test
+```
 
-![Sailo landing page](docs/screenshots/landing.jpg)
+- 141 tests pass. Three live Testnet tests are skipped unless `LIVE=1` is set.
+- `npm run lifecycle` runs the full Noir lifecycle on Testnet and prints Stellar Expert links.
+- `npm run default-demo` runs default and recovery on Testnet.
+- `npm run check-mail -- you@example.com` sends a test email with your SMTP settings.
 
-**Live Testnet demo, settled:** see the screenshot in [Testnet proof](#testnet-proof).
+## Deploy
 
----
+Vercel (`vercel.json` is included) with a Redis store: add **Upstash** from the Vercel Marketplace (Storage tab), which sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Accounts, portal invoices and the demo run are then shared by every instance and survive restarts. Render or Railway also work: start command `npm start`, Node 24, and point `DATA_DIR` at a persistent disk (or add the same Redis variables). Then set the Velo webhook URL to `https://<your-host>/api/webhooks/velo`. Health check: `GET /api/health`. See [`apps/server/README.md`](apps/server/README.md).
 
-## What's next
+## Screens
+
+| Ready | Overspend blocked | Settled |
+| --- | --- | --- |
+| ![Ready to run](docs/screenshots/demo-ready.png) | ![Overspend blocked](docs/screenshots/demo-overspend-blocked.png) | ![Settled](docs/screenshots/demo-settled.png) |
+
+The first two were taken in simulation mode, the third on Stellar Testnet. Landing page: [docs/screenshots/landing.jpg](docs/screenshots/landing.jpg).
+
+## Docs
+
+- [PRD.md](PRD.md): product requirements
+- [docs/testnet-proof.md](docs/testnet-proof.md): Testnet transactions and balances
+- [docs/spikes.md](docs/spikes.md): live checks of the Noir contracts
+- [docs/worklog.md](docs/worklog.md): build log
+- [apps/server/README.md](apps/server/README.md): server and hosting notes
+
+## What's Next
 
 - **Per-invoice agent keys** (or a payee allow-list in the policy), so one leaked key can't touch other invoices.
 - **Live AIS** feeds plus terminal discharge data, so delivery doesn't rest on AIS alone (it can be spoofed).
@@ -430,17 +456,12 @@ npm run check-mail -- you@example.com   # checks SMTP_URL / MAIL_FROM in .env.lo
 - **Investor pool contract** so many LPs can fund many invoices.
 - **SEC pathway:** financing company licence or regulatory sandbox.
 
----
-
 ## Credits
 
-| Member | GitHub | Discord | Lane |
-| :-- | :-- | :-- | :-- |
-| Helena | [@helenaherrero515](https://github.com/helenaherrero515) | `haenlenaeean` | Fullstack Developer and DevOps |
-| Ethan | [@thanreiz](https://github.com/thanreiz) | `perrytot_` | Blockchain Developer |
-| Dia Aviles | [@krstndiane](https://github.com/krstndiane) | `kirs6103` | Project manager & Frontend Developer |
+Built on [Noir](https://github.com/noirx402/noir) agent contracts, [Velo](https://velo-build.dev) checkout and the [Stellar](https://stellar.org/) Testnet. Icons on the demo page include free icons from [Jiggicons](https://jiggicons.com).
 
-Built on [Noir](https://github.com/noirx402/noir) agent contracts, [Velo](https://velo-build.dev) checkout and the [Stellar](https://stellar.org/) Testnet.
+<details>
+<summary><b>Libraries and references</b></summary>
 
 **Libraries**
 
@@ -457,11 +478,10 @@ Built on [Noir](https://github.com/noirx402/noir) agent contracts, [Velo](https:
 
 **Ideas and references:** the Velo × Noir Builder Handbook, the Noir [SDK examples](https://github.com/noirx402/noir) (`check-and-pay.ts`, webhook relay) and the Velo [Express / Next.js examples](https://github.com/Velo-Ecosystem-Collection/Velo). Invoice factoring and AIS-based proof of delivery are standard trade-finance ideas, applied here to inter-island shipping.
 
----
+</details>
 
-© 2026 Sailo. Testnet prototype for the Velo × Noir Agentic Payment Hackathon. Fictional shipper, vessel and debtor. Not financial advice.
+## Scope
 
-<p align="center">
-  <b>Sailo</b><br>
-  Sail today. Get paid today. Settle to the last stroop. ⚓
-</p>
+One demo route, Stellar Testnet only, fictional companies. Not built: live AIS feeds, peso payouts, a pooled investor contract, and per-invoice agent keys. Factoring is regulated in the Philippines, and invoice-backed products for investors may count as securities.
+
+© 2026 Sailo
