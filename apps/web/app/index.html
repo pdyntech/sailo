@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#faf7f0" />
   <title>Sailo · Dashboard</title>
   <meta name="description" content="85% of a freight invoice the day the ship sails. An AI settlement agent with on-chain spending limits (Noir) and Velo checkout." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M27 2 L27 40 L6 40 Z' fill='%23fff'/%3E%3Cpath d='M31 9 L44 40 L31 40 Z' fill='%23f47b00'/%3E%3Cpath d='M2 45 C18 54 44 54 62 42 C48 48 26 49 2 45 Z' fill='%23fff'/%3E%3C/svg%3E" />
@@ -13,64 +13,156 @@
   <link rel="stylesheet" href="/tokens.css" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
-  <a class="skip" href="#role-panel">Skip to dashboard</a>
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 64 56"><path d="M27 2 L27 40 L6 40 Z" style="fill:var(--sl-on-brand)"/><path d="M31 9 L44 40 L31 40 Z" style="fill:var(--sl-accent)"/><path d="M2 45 C18 54 44 54 62 42 C48 48 26 49 2 45 Z" style="fill:var(--sl-on-brand)"/><path d="M14 49 C26 53 38 52 46 48 C36 50 24 50 14 49 Z" style="fill:var(--sl-ok-fill)"/></svg>
+<body class="boot">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Icons i-receipt, i-anchor, i-eye, i-globe, i-lock and i-book are Jiggicons free outline icons (jiggicons.com, free tier). The rest are simple 1.5px-stroke glyphs drawn for Sailo, because Jiggicons has no free shield, pause, check, play, arrow, warning or robot. Not used in the logo. -->
+  <defs>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4.75 5.25A2.5 2.5 0 0 1 7.25 2.75L16.75 2.75A2.5 2.5 0 0 1 19.25 5.25L19.25 19.87A0.6 0.6 0 0 1 18.24 20.31L17.24 19.38A0.6 0.6 0 0 0 16.42 19.38L14.83 20.87A0.6 0.6 0 0 1 14.01 20.87L12.41 19.38A0.6 0.6 0 0 0 11.59 19.38L9.99 20.87A0.6 0.6 0 0 1 9.17 20.87L7.58 19.38A0.6 0.6 0 0 0 6.76 19.38L5.76 20.31A0.6 0.6 0 0 1 4.75 19.87Z"/><path d="M8.5 7.25L15.5 7.25M8.5 10.75L15.5 10.75M8.5 14.25L12.25 14.25"/></symbol>
+    <symbol id="i-anchor" viewBox="0 0 24 24"><path d="M4.25 12.5L4.25 13.5A7.75 7.75 0 0 0 19.75 13.5L19.75 12.5M2.75 14.5L3.93 12.93A0.4 0.4 0 0 1 4.57 12.93L5.75 14.5M18.25 14.5L19.43 12.93A0.4 0.4 0 0 1 20.07 12.93L21.25 14.5"/><path d="M12 6.75L12 21.25M8.25 10.25L15.75 10.25"/><path d="M10 4.75A2 2 0 0 1 14 4.75A2 2 0 0 1 10 4.75Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.75 12A9.83 9.83 0 0 1 21.25 12A9.83 9.83 0 0 1 2.75 12Z"/><path d="M8.75 12A3.25 3.25 0 0 1 15.25 12A3.25 3.25 0 0 1 8.75 12Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M2.75 12A9.25 9.25 0 0 1 21.25 12A9.25 9.25 0 0 1 2.75 12Z"/><path d="M7.75 12Q7.75 10.24 8.05 8.6Q8.37 6.81 8.99 5.46Q9.62 4.1 10.44 3.4Q11.19 2.75 12 2.75Q12.81 2.75 13.56 3.4Q14.38 4.1 15.01 5.46Q15.63 6.81 15.95 8.6Q16.25 10.24 16.25 12Q16.25 13.76 15.95 15.4Q15.63 17.19 15.01 18.54Q14.38 19.9 13.56 20.6Q12.81 21.25 12 21.25Q11.19 21.25 10.44 20.6Q9.62 19.9 8.99 18.54Q8.37 17.19 8.05 15.4Q7.75 13.76 7.75 12Z"/><path d="M2.75 12L21.25 12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M8 10.25L8 6.75A4 4 0 0 1 16 6.75L16 10.25"/><path d="M7.75 10.25L16.25 10.25A3 3 0 0 1 19.25 13.25L19.25 18.25A3 3 0 0 1 16.25 21.25L7.75 21.25A3 3 0 0 1 4.75 18.25L4.75 13.25A3 3 0 0 1 7.75 10.25Z"/><path d="M12 15.25L12 17.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M8 2.75L17.75 2.75A1.5 1.5 0 0 1 19.25 4.25L19.25 19.75A1.5 1.5 0 0 1 17.75 21.25L8 21.25A3.25 3.25 0 0 1 4.75 18L4.75 6A3.25 3.25 0 0 1 8 2.75Z"/><path d="M4.75 16.75L19.25 16.75M9 7.75L15 7.75"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3.5 14.5h17l-2.3 4.5H5.8z"/><path d="M7.5 14.5V10h9v4.5M12 10V5.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 4.5v4h-4"/></symbol>
+    <symbol id="i-ff" viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM12 6l7 6-7 6z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/></symbol>
+  </defs>
+</svg>
+  <a class="skip" href="#role-panel">Skip to details</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Sailo home">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 56"><path d="M27 2 L27 40 L6 40 Z" style="fill:var(--sl-on-brand)"/><path d="M31 9 L44 40 L31 40 Z" style="fill:var(--sl-accent)"/><path d="M2 45 C18 54 44 54 62 42 C48 48 26 49 2 45 Z" style="fill:var(--sl-on-brand)"/><path d="M14 49 C26 53 38 52 46 48 C36 50 24 50 14 49 Z" style="fill:var(--sl-ok-fill)"/></svg></span>
+      <h1 class="brand-name">Sailo<span class="sr-only"> live demo</span></h1>
+    </a>
+    <div class="steps" id="steps" role="status" aria-live="polite">
+      <span class="steps-n" id="steps-n">7 steps</span>
+      <b class="steps-name" id="steps-name">Not started</b>
+      <span class="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <details class="net" id="net">
+      <summary aria-label="Network"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span id="net-label">Connecting</span></summary>
+      <div class="net-pop" role="group" aria-label="Chain mode">
+        <span class="small muted">Network</span>
+        <button type="button" class="btn pill sm" id="net-testnet" data-act="mode/testnet" data-label="Stellar Testnet">Stellar Testnet</button>
+        <button type="button" class="btn pill sm" id="net-sim" data-act="mode/simulation" data-label="Simulation">Simulation</button>
+        <span class="small muted" id="net-note"></span>
       </div>
-      <div>
-        <h1 class="brand-name"><a href="/" style="color:inherit">Sailo</a><span class="sr-only"> dashboard</span></h1>
-        <div class="brand-sub">Agentic freight factoring · Noir × Velo · Stellar Testnet</div>
+    </details>
+    <div class="viewas"><span class="muted">View as</span>
+      <div class="roles" id="roles" role="tablist" aria-label="View as role">
+        <button data-role="shipowner" role="tab">Shipowner</button>
+        <button data-role="investor" role="tab">Investor</button>
+        <button data-role="debtor" role="tab">Cargo owner</button>
+        <button data-role="ops" role="tab">Ops</button>
       </div>
     </div>
-    <div class="roles" id="roles" role="tablist" aria-label="View as role">
-      <button data-role="shipowner" role="tab">Shipowner</button>
-      <button data-role="investor" role="tab">Investor</button>
-      <button data-role="debtor" role="tab">Debtor</button>
-      <button data-role="ops" role="tab">Ops</button>
-    </div>
-    <div class="chips" id="chips" aria-label="System status"></div>
   </header>
 
-  <div id="banner" role="status"></div>
+  <div id="banner"></div>
 
-  <section class="pipeline" id="pipeline" aria-label="Invoice progress"></section>
-
-  <section class="guide" id="guide" aria-label="What happens next"></section>
-
-  <main class="grid">
-    <section class="col-left" id="role-panel" aria-label="Role view" tabindex="-1"><div class="empty" role="status">Connecting to the live demo…</div></section>
-
-    <section class="col-mid">
-      <div class="card" id="voyage-card"></div>
-      <div class="card" id="kpis"></div>
+  <div class="first">
+    <section class="route" id="route" aria-label="Voyage Manila to Cebu">
+      <div class="rp"><b class="code">MNL</b><span class="rp-n">Manila</span></div>
+      <div class="rt" id="rt">
+        <i class="rt-dots"></i><i class="rt-sail" id="rt-sail"></i><i class="rt-gap" id="rt-gap"></i>
+        <i class="rt-dot s"></i><i class="rt-dot e"></i>
+        <span class="vpill" id="rt-pill"><svg class="ic" aria-hidden="true"><use href="#i-ship"/></svg><span class="pv">MV VisMin Pioneer,</span><span id="rt-pill-t">in port</span></span>
+      </div>
+      <div class="rp r"><span class="rp-n">Cebu</span><b class="code">CEB</b></div>
     </section>
 
-    <section class="col-right card" id="decisions-card">
-      <div class="card-head">
-        <h2>Agent decisions</h2>
-        <span class="muted small">what it checked and why · newest first</span>
+    <section class="hero" id="hero" aria-label="What is happening">
+      <span class="hero-ic" id="hero-ic" aria-hidden="true"><svg class="ic"><use href="#i-receipt"/></svg></span>
+      <div class="hero-t" role="status" aria-live="polite">
+        <h2 id="hero-h">Get paid the day the ship sails.</h2>
+        <p id="hero-p">Sailo advances 85% of a freight invoice.</p>
       </div>
+      <div class="hero-a">
+        <span class="working" id="hero-work" hidden><span class="ring" aria-hidden="true"></span><span id="hero-work-t">Demo running</span></span>
+        <button type="button" class="btn pill ghost" id="h-sec"></button>
+        <button type="button" class="btn pill primary" id="h-pri"></button>
+      </div>
+    </section>
+
+    <main class="stage">
+      <section class="card map" id="map" aria-label="Voyage map">
+        <svg viewBox="0 0 480 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schematic chart of the Manila to Cebu voyage" id="map-svg"></svg>
+        <span class="map-lbl" id="map-gap" hidden>Signal lost</span>
+        <div class="map-veil" id="map-veil" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" class="vc"/><path d="M36 62l16 16 32-34" class="vk" pathLength="1"/></svg></div>
+        <span class="map-cap">Schematic, simulated voyage</span>
+      </section>
+
+      <section class="card gauge" id="gauge" aria-label="Spending limit">
+        <div class="g-top">
+          <div><p class="lbl" id="g-lbl">Agent spending limit per payment</p><p class="n40 tnum" id="g-limit">880 XLM</p></div>
+          <div class="g-r"><p class="lbl" id="g-rlbl">Payments so far</p><p class="n32 tnum" id="g-rval">None yet</p></div>
+        </div>
+        <div class="bar" id="g-bar" role="img" aria-label="Limit gauge">
+          <span class="fillbox"><i class="fill" id="g-fill"></i></span>
+          <span class="attbox" id="g-att"><i class="att-a"></i><i class="att-b" id="g-attb"></i></span>
+          <span class="lock" id="g-lock"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span>
+        </div>
+      </section>
+
+      <section class="card checks" id="checks" aria-label="Agent checks">
+        <div class="ck-h"><h3 id="ck-t">What the agent checks first</h3>
+          <span class="ck-a"><span class="ring" id="ck-ring" hidden aria-hidden="true"></span>
+            <button type="button" class="link" id="ck-proof" hidden data-open="attestation">Delivery proof</button>
+            <button type="button" class="link" id="ck-ev" hidden><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Evidence</button></span></div>
+        <ul class="ck-l" id="ck-l"><li><i class="ck-i"></i><span class="ck-x"></span><b class="ck-v tnum"></b></li><li><i class="ck-i"></i><span class="ck-x"></span><b class="ck-v tnum"></b></li><li><i class="ck-i"></i><span class="ck-x"></span><b class="ck-v tnum"></b></li></ul>
+      </section>
+
+      <section class="card inv" id="inv" aria-label="Invoice">
+        <p class="lbl" id="iv-lbl">Invoice, due in 60 days</p>
+        <p class="n40 tnum" id="iv-big">₱1,000,000</p>
+        <div class="iv-rows">
+          <div class="row"><span id="iv-l0">Shipowner paid</span><b class="tnum" id="iv-v0">0 XLM</b></div>
+          <div class="row"><span id="iv-l1">In escrow</span><b class="tnum" id="iv-v1">0 XLM</b></div>
+          <div class="row"><span id="iv-l2">Investor repaid</span><b class="tnum" id="iv-v2">0 XLM</b></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="tests">
+      <b class="tests-t">Test the agent</b>
+      <div class="tests-b">
+        <button type="button" class="btn pill soft" id="t-ais" data-act="run-demo/ais-dark" data-label="Run: ship signal goes dark"><span class="bl">Run: ship signal goes dark</span><em class="tag" id="t-ais-g"></em></button>
+        <button type="button" class="btn pill soft" id="t-guard" data-act="guardrail" data-label="Run: overspend test"><span class="bl">Run: overspend test</span><em class="tag" id="t-guard-g"></em></button>
+        <button type="button" class="btn pill soft" id="t-def" data-act="default" data-label="Cargo owner never pays"><span class="bl">Cargo owner never pays</span><em class="tag" id="t-def-g"></em></button>
+      </div>
+      <button type="button" class="link ledger-l" id="ledger-open"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Ledger</button>
+    </div>
+    <p class="fine" id="fine">Testnet prototype. Ship positions and the cargo owner's payment are simulated. Companies are fictional. Demo rate: 1 XLM = ₱1,000.</p>
+  </div>
+
+  <div class="below">
+    <section class="rolewrap" id="role-panel" aria-label="Role view" tabindex="-1"><div class="empty" role="status">Connecting to the live demo…</div></section>
+    <section class="card" id="kpis" aria-label="Money flow"></section>
+    <section class="card" id="decisions-card" aria-label="Agent decisions">
+      <div class="card-head"><h2>Agent decisions</h2><span class="muted small">what it checked and why · newest first</span></div>
       <div id="decisions" class="decisions"></div>
     </section>
-  </main>
-
-  <section class="card ledger-card">
-    <div class="card-head">
-      <h2>On-chain ledger</h2>
-      <span class="muted small" id="ledger-note">every transaction links to Stellar Expert (Testnet)</span>
-    </div>
-    <div id="ledger"></div>
-  </section>
+    <section class="card" id="voyage-card" aria-label="Voyage details"></section>
+    <details class="card ledger-card" id="ledger-card">
+      <summary><h2>On-chain ledger</h2><span class="count" id="ledger-count">0</span><span class="muted small" id="ledger-note">every transaction links to Stellar Expert (Testnet)</span></summary>
+      <div id="ledger"></div>
+    </details>
+  </div>
 
   <footer class="site-foot muted small">
-    Testnet prototype. Demo rate 1 XLM = ₱1,000. Fictional shipper, vessel and debtor. Contracts: Noir week4 deployment via <code>@noirx402/agent-sdk</code>; payments UX via <code>@carts1024/velo-sdk</code>.
+    Testnet prototype. Demo rate 1 XLM = ₱1,000. Fictional shipper, vessel and cargo owner. Contracts: Noir week4 deployment via <code>@noirx402/agent-sdk</code>; payments UX via <code>@carts1024/velo-sdk</code>.
+    <button type="button" class="linkish" id="ops-open" aria-controls="ops">Debug panel</button>
   </footer>
 
-  <aside class="ops" id="ops">
-    <button class="ops-toggle" id="ops-toggle" aria-expanded="true">Ops debug panel <span id="ops-busy"></span></button>
+  <aside class="ops" id="ops" hidden>
+    <button class="ops-toggle" id="ops-toggle">Close debug panel <span id="ops-busy"></span></button>
     <div class="ops-body" id="ops-body">
       <div class="ops-actions" id="ops-actions"></div>
       <div class="ops-log" id="ops-log" aria-live="polite"></div>

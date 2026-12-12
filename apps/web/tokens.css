@@ -79,6 +79,24 @@
   --sl-5: 24px;
   --sl-6: 32px;
 
+  /* warm canvas and soft cards (live demo redesign) */
+  --sl-canvas: #faf7f0;
+  --sl-sand: #f1ebdc;
+  --sl-card-r: 24px;
+  --sl-sea-card: #e4f0ef;
+  --sl-land-card: #a9cdb4;
+
+  /* motion */
+  --m-fast: 120ms;
+  --m-base: 240ms;
+  --m-slow: 480ms;
+  --m-travel: 1200ms;
+  --m-hero: 720ms;
+  --e-settle: cubic-bezier(.16, 1, .3, 1);
+  --e-stop: cubic-bezier(.4, 0, 1, 1);
+  --e-out: var(--e-settle);
+  --e-inout: cubic-bezier(.65, 0, .35, 1);
+
   --sl-focus: #f57c00;
   color-scheme: light;
 }
