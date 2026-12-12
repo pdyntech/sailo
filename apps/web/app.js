@@ -155,7 +155,6 @@ function renderChips() {
       : chip(c.chainReady ? "ok" : "bad", c.chainReady ? "Stellar Testnet · live" : "Wallets missing", c.chainReady ? "Noir contracts via @noirx402/agent-sdk" : c.missing.join(", ")),
     chip(c.veloCheckout ? "ok" : "warn", c.veloCheckout ? "Velo checkout live" : "Velo checkout simulated", "VELO_API_KEY"),
     chip(c.llm ? "ok" : "", c.llm ? "AI agent decides" : "Rules agent", c.llm ? "An LLM decides PROCEED or HOLD on each payout the rules permit; amounts and gates stay in code" : "Deterministic rules agent (set LLM_API_KEY so an LLM decides PROCEED or HOLD)"),
-    `<span class="chip">${esc(S.invoice.id)}</span>`,
     `<span class="chip" title="Fixed demo conversion">1 XLM = ₱1,000</span>`,
   ].join("");
 }
@@ -167,8 +166,7 @@ function renderBanner() {
   else if (S.error)
     html = `<div class="banner bad"><div><b>That step failed.</b> ${esc(S.error)}</div><div class="banner-actions">${button("reset", "↺ Reset and retry", { cls: "sm" })}${c.mode === "testnet" ? button("mode/simulation", "Continue in simulation mode", { cls: "sm" }) : ""}</div></div>`;
   else if (c.mode === "simulation")
-    html = `<div class="banner warn"><div><b>Simulation mode.</b> The Noir contracts run in memory with the same rules (per-payment cap, escrow, revoke). Transactions are labelled <span class="sim-tag">simulated</span> and are not on Stellar.${c.missing.length ? ` Testnet wallets are not configured (${esc(c.missing.join(", "))}).` : ""}</div>${c.canGoLive ? `<div class="banner-actions">${button("mode/testnet", "Switch to Stellar Testnet", { cls: "sm" })}</div>` : ""}</div>`;
-  else if (S.status === "SETTLED") html = `<div class="banner ok">Invoice ${esc(S.invoice.id)} settled on Stellar Testnet. Escrow is ${fmtXlm(S.escrowXlm ?? 0)}. Every payout below links to Stellar Expert.</div>`;
+    html = `<div class="banner warn slim"><div><b>Simulation mode.</b> Contracts run in memory with the same rules. Nothing here is on Stellar.${c.missing.length ? ` Testnet wallets are not configured (${esc(c.missing.join(", "))}).` : ""}</div></div>`;
   $("#banner").innerHTML = html;
   $("#ledger-note").textContent = c.mode === "simulation" ? "simulation mode: no explorer links" : "every transaction links to Stellar Expert (Testnet)";
 }
@@ -201,40 +199,65 @@ function stage() {
   return { title, text, manual, nStep, auto };
 }
 
+// The moments worth stopping for. Built from state only, so a refresh shows the same thing.
+function moment() {
+  const p = S.invoice.payouts;
+  const last = (S.decisions || []).at(-1);
+  const sim = isSim() ? " (simulated)" : "";
+  if (last?.decision === "REFUSED")
+    return { tone: "refused", key: last.id, kicker: "Safety test: overspend blocked", title: `The agent tried to pay ${fmtXlm(S.invoice.faceXlm)}. Its limit is ${fmtXlm(p.maxAmount)}. Refused.`, text: `Noir's spending policy${sim || " on Stellar"} stopped it. No transaction was sent and no fee was paid.` };
+  if (S.status === "HOLD" && canRelease())
+    return { tone: "hold", key: last?.id, kicker: "Payment on hold", title: isModel(lastHold().engine) ? "The AI stopped the payment. No money moved." : "Safety limit reached. No money moved.", text: lastHold().reason };
+  if (S.status === "SETTLED")
+    return { tone: "settled", key: `settled-${S.run}`, kicker: `Settled${sim}`, title: "Everyone is paid. Escrow is empty.", text: `Investor ${fmtXlm(p.lpRepayment)} · shipowner ${fmtXlm(p.rebate)} · fee ${fmtXlm(p.fee)}. The shipowner already got ${fmtXlm(p.advance)} at departure.` };
+  if (S.status === "DEFAULT")
+    return { tone: "default", key: `default-${S.run}`, kicker: "Default recovered", title: "The cargo owner never paid. The agent was shut off.", text: "Ops revoked the agent and swept what was left in escrow back to the treasury." };
+  return null;
+}
+
 const SCENARIOS = () => [
-  { act: "run-demo", label: "Clean settlement", text: "The whole voyage, from invoice to payout, with no clicks (about 90 seconds).", enabled: chainReady() },
-  { act: "run-demo/ais-dark", label: "AIS goes dark mid-voyage", text: "AIS drops out for about 8 hours and the ship reappears about 14 km off the sea lane: under the hard limits, so the rules alone would pay. The agent decides whether to.", enabled: chainReady() },
-  { act: "guardrail", label: "Agent tries to overspend", text: `A single ${fmtXlm(S.invoice.faceXlm)} payout against the ${fmtXlm(S.invoice.payouts.maxAmount)} cap. The contract refuses it.`, enabled: chainReady() && !!S.invoice.hash, hint: "available after the invoice is registered" },
-  { act: "default", label: "Debtor never pays", text: "Ops revokes the agent and the escrow is swept back to the treasury.", enabled: chainReady() && ["FUNDED", "ADVANCED", "IN_TRANSIT", "BERTHED", "HOLD"].includes(S.status), hint: "available once the advance is funded" },
+  { act: "run-demo", label: "Clean settlement", text: "The whole voyage, from invoice to payout, with no clicks.", enabled: chainReady() },
+  { act: "run-demo/ais-dark", label: "AIS goes dark", text: "The ship's signal drops for about 8 hours and it reappears about 14 km off the sea lane. The rules alone would pay; the agent decides whether to.", enabled: chainReady() },
+  { act: "guardrail", label: "Agent tries to overspend", text: `A single ${fmtXlm(S.invoice.faceXlm)} payout against the ${fmtXlm(S.invoice.payouts.maxAmount)} cap.`, enabled: chainReady() && !!S.invoice.hash, hint: "Available after the invoice is registered" },
+  { act: "default", label: "Debtor never pays", text: "Ops revokes the agent and the escrow is swept back to the treasury.", enabled: chainReady() && ["FUNDED", "ADVANCED", "IN_TRANSIT", "BERTHED", "HOLD"].includes(S.status), hint: "Available once the advance is funded" },
 ];
 
+let momentKey = null; // last key moment shown, so live re-renders don't replay its entrance
+let momentAt = 0;
 function renderGuide() {
   const g = stage();
+  const m = moment();
+  if ((m?.key ?? null) !== momentKey) {
+    momentKey = m?.key ?? null;
+    momentAt = Date.now();
+  }
+  const entering = m && Date.now() - momentAt < 100;
   const st = S.status;
   const done = ["SETTLED", "HOLD", "DEFAULT"].includes(st) && !canRelease();
-  const working = S.busy ? `<p class="guide-busy" role="status"><span class="spin" aria-hidden="true"></span>${esc(S.busy)}…${S.voyage.running ? " · voyage streaming" : ""}</p>` : S.voyage.running ? `<p class="guide-busy" role="status"><span class="spin" aria-hidden="true"></span>Voyage streaming, the agent is watching AIS…</p>` : "";
-  const primary = done
-    ? button("run-demo", "▶ Run it again", { cls: "primary lg", enabled: chainReady() })
-    : st === "DRAFT"
-      ? button("run-demo", "▶ Run the full flow", { cls: "primary lg", enabled: chainReady(), title: "Drives every step automatically" })
-      : g.manual
-        ? button(g.manual[0], g.manual[1], { cls: "primary lg", enabled: chainReady() || g.manual[0] === "simulate-webhook" })
-        : "";
-  const secondary = st === "DRAFT" && g.manual ? button(g.manual[0], `or step by step: ${g.manual[1]}`, { cls: "ghost", enabled: chainReady() }) : !done && st !== "DRAFT" ? button("reset", "↺ Start over", { cls: "ghost" }) : button("reset", "↺ Reset", { cls: "ghost" });
+  const working = S.busy || S.voyage.running ? `<span class="guide-busy" role="status"><span class="spin" aria-hidden="true"></span>${S.autopilot ? "Demo running…" : S.busy ? `${esc(S.busy)}…` : "Agent is watching the voyage…"}</span>` : "";
+  const runs = done || st === "DRAFT";
+  const primary = runs
+    ? button("run-demo", done ? "▶ Run it again" : "▶ Run the full flow", { cls: "primary lg", enabled: chainReady(), title: "Drives every step automatically" })
+    : g.manual && (!S.autopilot || g.manual[0] === "fast-forward")
+      ? button(g.manual[0], g.manual[1], { cls: "primary lg", enabled: chainReady() || g.manual[0] === "simulate-webhook" })
+      : "";
+  const secondary = st === "DRAFT" && g.manual ? button(g.manual[0], "Step by step", { cls: "ghost", enabled: chainReady(), title: g.manual[1] }) : button("reset", done ? "↺ Reset" : "↺ Start over", { cls: "ghost" });
   const mode = S.config.mode;
+  const kicker = m ? m.kicker : `Step ${g.nStep + 1} of ${STEPS.length}`;
+  $("#guide").className = `guide ${m ? `moment ${m.tone}` : ""}${entering ? " enter" : ""}`;
   $("#guide").innerHTML = `
     <div class="guide-main">
-      <p class="guide-kicker">${done ? "Finished" : `Next: step ${g.nStep + 1} of ${STEPS.length}, ${esc(STEPS[g.nStep].replace("_", " ").toLowerCase())}`} · ${S.autopilot ? "autopilot" : "you drive"}</p>
-      <h2 class="guide-title">${esc(g.title)}</h2>
-      <p class="guide-text">${esc(g.text)}</p>
-      ${working}
-      <div class="guide-actions">${primary}${secondary}</div>
+      <p class="guide-kicker">${esc(kicker)} <span class="guide-inv">${esc(S.invoice.id)}</span></p>
+      <h2 class="guide-title">${esc(m ? m.title : g.title)}</h2>
+      <p class="guide-text">${esc(m ? m.text : g.text)}</p>
     </div>
+    <div class="guide-actions">${working}${primary}${secondary}</div>
     <div class="guide-side">
-      <h3 class="guide-h">Try a scenario</h3>
-      <ul class="scenarios">${SCENARIOS()
-        .map((x) => `<li>${button(x.act, x.label, { cls: "scenario", enabled: x.enabled, title: x.enabled ? x.text : x.hint || "" })}<span class="muted small">${esc(x.text)}${!x.enabled && x.hint ? ` <i>(${esc(x.hint)})</i>` : ""}</span></li>`)
-        .join("")}</ul>
+      <h3 class="guide-h">Scenarios</h3>
+      <div class="scenarios">${SCENARIOS()
+        .filter((x) => !(runs && x.act === "run-demo"))
+        .map((x) => button(x.act, x.label, { cls: "sm", enabled: x.enabled, title: x.enabled ? x.text : x.hint || "" }))
+        .join("")}</div>
       <div class="modeswitch" role="group" aria-label="Chain mode">
         <span class="small muted">Chain</span>
         ${button("mode/testnet", "Stellar Testnet", { cls: `seg ${mode === "testnet" ? "on" : ""}`, enabled: mode !== "testnet" && S.config.canGoLive, title: S.config.canGoLive ? "Real Testnet transactions" : "Testnet wallets are not configured on this host" })}
@@ -369,7 +392,7 @@ const ROLE_INTRO = {
   shipowner: ["⚓", "You're the shipowner", "Get 85% of your freight invoice the day the ship sails, and the rest when the cargo owner pays."],
   investor: ["◆", "You're the investor", "Fund a verified freight invoice and earn about 3% in 60 days. The agent repays you first."],
   debtor: ["₱", "You're the cargo owner", "Pay the freight invoice in pesos once the cargo arrives. No crypto wallet needed."],
-  ops: ["◎", "You're running operations", "See every party at once, watch the agent's checks, and step in if something goes wrong."],
+  ops: ["◎", "You're running operations", "Watch the agent's checks and step in if something goes wrong. Switch role above to see each party's view."],
 };
 
 function roleIntro() {
@@ -378,7 +401,7 @@ function roleIntro() {
 }
 
 function renderRolePanel() {
-  const map = { shipowner: [shipownerPanel], investor: [investorPanel], debtor: [debtorPanel], ops: [opsPanel, shipownerPanel, investorPanel, debtorPanel] };
+  const map = { shipowner: [shipownerPanel], investor: [investorPanel], debtor: [debtorPanel], ops: [opsPanel] };
   $("#role-panel").innerHTML = roleIntro() + map[role].map((f) => f()).join("");
   document.querySelectorAll("#roles button").forEach((b) => {
     const on = b.dataset.role === role;
@@ -457,20 +480,23 @@ function renderVoyage() {
       <div><h2>Voyage · MV VisMin Pioneer</h2><div class="muted small">AIS simulator (offline, deterministic) · MMSI 548123456</div></div>
       <span class="geo ${v.berthed ? "on" : ""}">${v.berthed ? "● Berthed in Cebu geofence" : t?.inGeofence ? "● Inside geofence" : v.running ? "● Underway" : "○ In port"}</span>
     </div>
-    <div class="chart">${chartSvg()}<div class="legend">Schematic chart · not for navigation</div></div>
-    <div class="track">
-      <div class="progress"><span style="width:${p}%"></span></div>
-      <div class="track-labels">${stop("Manila South Harbor", p < 30)}${stop("Sibuyan Sea", p >= 30 && p < 85)}${stop("Port of Cebu", p >= 85)}</div>
-    </div>
-    <div class="hud">
-      <div class="stat"><div class="k">Lat / Lng</div><div class="v">${t ? `${t.lat.toFixed(3)}, ${t.lng.toFixed(3)}` : "14.580, 120.965"}</div></div>
-      <div class="stat"><div class="k">SOG</div><div class="v">${t ? t.sog.toFixed(1) : "0.0"} kn</div></div>
-      <div class="stat"><div class="k">COG</div><div class="v">${t ? t.cog : "—"}°</div></div>
-      <div class="stat"><div class="k">Nav status</div><div class="v" style="font-family:inherit;font-size:13px">${esc(t?.navStatus || "Moored")}</div></div>
-      <div class="stat"><div class="k">Leg</div><div class="v" style="font-family:inherit;font-size:13px">${esc(leg)}</div></div>
-      <div class="stat"><div class="k">Progress</div><div class="v">${p}%</div></div>
-    </div>
-    ${S.attestation ? `<div class="callout teal" style="cursor:pointer" data-open="attestation"><div class="sub">Proof of delivery · signed by agent ${esc(short(S.attestation.signer, 5))}</div><div class="mono">sha256 ${esc(short(S.attestation.sha256, 16))}</div><div class="sub">click to inspect the attestation</div></div>` : ""}`;
+    <div class="voyage-body">
+      <div class="chart">${chartSvg()}<div class="legend">Schematic chart · not for navigation</div></div>
+      <div class="voyage-side">
+        <div class="stat escrow"><div class="k">In escrow now</div><div class="v">${fmtXlm(S.escrowXlm)}</div><div class="s">${S.escrowXlm != null ? fmtPhp(S.escrowXlm) : "not funded yet"}</div></div>
+        <div class="track">
+          <div class="progress"><span style="width:${p}%"></span></div>
+          <div class="track-labels">${stop("Manila", p < 30)}${stop("Sibuyan Sea", p >= 30 && p < 85)}${stop("Cebu", p >= 85)}</div>
+        </div>
+        <dl class="hud">
+          <div><dt>Leg</dt><dd>${esc(leg)}</dd></div>
+          <div><dt>Status</dt><dd>${esc(t?.navStatus || "Moored")}</dd></div>
+          <div><dt>Speed</dt><dd>${t ? t.sog.toFixed(1) : "0.0"} kn</dd></div>
+          <div><dt>Position</dt><dd>${t ? `${t.lat.toFixed(3)}, ${t.lng.toFixed(3)}` : "14.580, 120.965"}</dd></div>
+        </dl>
+        ${S.attestation ? `<button type="button" class="callout teal proof" data-open="attestation"><b>✓ Delivery proven</b><span class="sub">Signed by the agent. View proof</span></button>` : ""}
+      </div>
+    </div>`;
 }
 
 function renderKpis() {
@@ -513,7 +539,7 @@ function trace(d) {
   if (d.decision === "SETTLE" && d.ok)
     return [ok("Velo webhook signature verified"), ok("Paid amount equals invoice"), ok("Berthing attestation signed"), ok("Split recomputed and sums to face value"), ok(`checkPayment: each payout within ${cap} XLM cap`), ok("3 authorize + claims sent")];
   if (d.decision === "BERTHED") return [ok("Inside the 800 m Cebu geofence"), ok("Speed ≤ 0.5 kn for 3 readings"), ok("Record hashed and signed by the agent key")];
-  if (d.decision === "REFUSED") return [ok(`Tried one ${fmtXlm(S.invoice.faceXlm)} payout`), bad(`checkPayment → ${d.refusal || "over_limit"}`), bad("SDK refused at simulation · no transaction, no fee")];
+  if (d.decision === "REFUSED") return [ok(`Tried one ${fmtXlm(S.invoice.faceXlm)} payout`), bad(`Noir policy check: over the ${cap} XLM limit`), ok("Stopped before sending · no transaction, no fee")];
   if (d.decision === "DEFAULT") return [ok("Ops-triggered default"), ok("Agent revoked"), ok("Escrow swept to treasury")];
   if (d.decision === "HOLD" && d.reviewable)
     return isModel(d.engine)
@@ -535,10 +561,10 @@ function renderDecisions() {
     .map((d, i) => {
       const pills = d.payouts.map((p) => `<span class="pill ${esc(p.role)} ${d.decision === "REFUSED" ? "strike" : ""}">${esc(p.role)}: ${esc(p.xlm)} XLM</span>`).join("");
       const txs = d.txs.map((t) => `<div><span class="muted">${esc(t.step)} ${esc(t.role)}</span> · ${txLink(t)}</div>`).join("");
-      const refusal = d.refusal ? `<div class="small refusal ${d.decision === "REFUSED" ? "REFUSED" : ""}">refusal: <b>${esc(d.refusal)}</b>${d.detail ? ` · ${esc(d.detail)}` : ""}</div>` : "";
+      const refusal = d.refusal && d.decision !== "REFUSED" ? `<div class="small refusal ${d.decision === "REFUSED" ? "REFUSED" : ""}">refusal: <b>${esc(d.refusal)}</b>${d.detail ? ` · ${esc(d.detail)}` : ""}</div>` : "";
       return `<article class="dec" data-dec="${esc(d.id)}" tabindex="0" aria-haspopup="dialog">
         <div class="dec-head"><span class="badge b-${esc(d.decision)}">${esc(d.decision)}</span>${d.requested !== d.decision ? `<span class="engine">requested ${esc(d.requested)}</span>` : ""}<span class="engine">${esc(engineLabel(d.engine))}</span><span class="dec-time">${esc(time(d.at))}</span></div>
-        <div class="dec-reason">${esc(d.reason)}</div>
+        <div class="dec-reason">${esc(d.decision === "REFUSED" ? `Tried to pay ${fmtXlm(S.invoice.faceXlm)} in one go. Noir refused: the limit is ${fmtXlm(S.invoice.payouts.maxAmount)}.` : d.reason)}</div>
         ${d.risks?.length ? `<ul class="small muted" style="margin:6px 0 0 18px">${d.risks.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
         ${(() => { const tr = trace(d); return tr.length ? `<ol class="trace${i === 0 && fresh.has(d.id) ? " live" : ""}" aria-label="Checks">${tr.map((x, k) => `<li class="${x.s}" style="--i:${k}"><span aria-hidden="true">${x.s === "ok" ? "✓" : "✕"}</span>${esc(x.t)}</li>`).join("")}</ol>` : ""; })()}
         ${pills ? `<div class="pills">${pills}</div>` : ""}
@@ -552,6 +578,7 @@ function renderDecisions() {
 
 function renderLedger() {
   const txs = [...(S.txs || [])].reverse();
+  $("#ledger-count").textContent = txs.length;
   $("#ledger").innerHTML = txs.length
     ? `<table><thead><tr><th>Time</th><th>Call</th><th>Signer</th><th>Transaction</th></tr></thead><tbody>${txs
         .map((t) => `<tr><td class="muted tnum" data-label="Time">${esc(time(t.at))}</td><td data-label="Call">${esc(t.label)}</td><td data-label="Signer"><span class="role-tag">${esc(t.role)}</span></td><td class="mono" data-label="Transaction">${txLink(t)}</td></tr>`)
@@ -652,7 +679,10 @@ document.addEventListener("click", (e) => {
   if (r) {
     role = r.dataset.role;
     try { localStorage.setItem("role", role); } catch { /* private mode */ }
-    return render();
+    render();
+    if (role === "ops") window.scrollTo({ top: 0, behavior: "smooth" });
+    else $("#role-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
   }
   if (el.closest("a")) return;
   const d = el.closest("[data-dec]");
@@ -676,16 +706,13 @@ document.addEventListener("keydown", (e) => {
     openDecision(d.dataset.dec);
   }
 });
-$("#ops-toggle").addEventListener("click", () => {
-  const o = $("#ops");
-  o.classList.toggle("collapsed");
-  $("#ops-toggle").setAttribute("aria-expanded", String(!o.classList.contains("collapsed")));
-  document.body.style.paddingBottom = o.classList.contains("collapsed") ? "60px" : "";
-});
-
-{ // the guide above carries every action; the ops panel starts collapsed
-  $("#ops").classList.add("collapsed");
-  $("#ops-toggle").setAttribute("aria-expanded", "false");
-  document.body.style.paddingBottom = "60px";
+// The debug panel (raw log and every action) stays out of the way until someone asks for it.
+function showOps(on) {
+  $("#ops").hidden = !on;
+  document.body.style.paddingBottom = on ? "280px" : "";
+  (on ? $("#ops-toggle") : $("#ops-open")).focus({ preventScroll: true });
 }
+$("#ops-open").addEventListener("click", () => showOps(true));
+$("#ops-toggle").addEventListener("click", () => showOps(false));
+
 connect();

@@ -22,16 +22,15 @@
       </div>
       <div>
         <h1 class="brand-name"><a href="/" style="color:inherit">Sailo</a><span class="sr-only"> dashboard</span></h1>
-        <div class="brand-sub">Agentic freight factoring · Noir × Velo · Stellar Testnet</div>
       </div>
     </div>
+    <div class="chips" id="chips" aria-label="System status"></div>
     <div class="roles" id="roles" role="tablist" aria-label="View as role">
       <button data-role="shipowner" role="tab">Shipowner</button>
       <button data-role="investor" role="tab">Investor</button>
       <button data-role="debtor" role="tab">Debtor</button>
       <button data-role="ops" role="tab">Ops</button>
     </div>
-    <div class="chips" id="chips" aria-label="System status"></div>
   </header>
 
   <div id="banner" role="status"></div>
@@ -40,37 +39,35 @@
 
   <section class="guide" id="guide" aria-label="What happens next"></section>
 
-  <main class="grid">
-    <section class="col-left" id="role-panel" aria-label="Role view" tabindex="-1"><div class="empty" role="status">Connecting to the live demo…</div></section>
-
-    <section class="col-mid">
-      <div class="card" id="voyage-card"></div>
-      <div class="card" id="kpis"></div>
-    </section>
-
-    <section class="col-right card" id="decisions-card">
-      <div class="card-head">
-        <h2>Agent decisions</h2>
-        <span class="muted small">what it checked and why · newest first</span>
-      </div>
-      <div id="decisions" class="decisions"></div>
-    </section>
+  <main>
+    <div class="stage">
+      <section class="card" id="voyage-card" aria-label="Voyage"></section>
+      <section class="card" id="decisions-card" aria-label="Agent decisions">
+        <div class="card-head">
+          <h2>Agent decisions</h2>
+          <span class="muted small">what it checked and why · newest first</span>
+        </div>
+        <div id="decisions" class="decisions"></div>
+      </section>
+    </div>
+    <div class="grid">
+      <section class="col-left" id="role-panel" aria-label="Role view" tabindex="-1"><div class="empty" role="status">Connecting to the live demo…</div></section>
+      <section class="card" id="kpis" aria-label="Money flow"></section>
+    </div>
   </main>
 
-  <section class="card ledger-card">
-    <div class="card-head">
-      <h2>On-chain ledger</h2>
-      <span class="muted small" id="ledger-note">every transaction links to Stellar Expert (Testnet)</span>
-    </div>
+  <details class="card ledger-card">
+    <summary><h2>On-chain ledger</h2><span class="count" id="ledger-count">0</span><span class="muted small" id="ledger-note">every transaction links to Stellar Expert (Testnet)</span></summary>
     <div id="ledger"></div>
-  </section>
+  </details>
 
   <footer class="site-foot muted small">
     Testnet prototype. Demo rate 1 XLM = ₱1,000. Fictional shipper, vessel and debtor. Contracts: Noir week4 deployment via <code>@noirx402/agent-sdk</code>; payments UX via <code>@carts1024/velo-sdk</code>.
+    <button type="button" class="linkish" id="ops-open" aria-controls="ops">Debug panel</button>
   </footer>
 
-  <aside class="ops" id="ops">
-    <button class="ops-toggle" id="ops-toggle" aria-expanded="true">Ops debug panel <span id="ops-busy"></span></button>
+  <aside class="ops" id="ops" hidden>
+    <button class="ops-toggle" id="ops-toggle">Close debug panel <span id="ops-busy"></span></button>
     <div class="ops-body" id="ops-body">
       <div class="ops-actions" id="ops-actions"></div>
       <div class="ops-log" id="ops-log" aria-live="polite"></div>
